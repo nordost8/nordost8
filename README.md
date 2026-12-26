@@ -7,6 +7,4 @@
 <td colspan="2"><a href="https://github.com/Tetherium/GitDragon"><img src="https://git-dragon.vercel.app/api/dragon?username=nordost8" width="100%" alt="A dragon that lives on my commits"></a></td>
 </tr></table>
 
-Full-Stack & AI Engineer in Hamburg. [LinkedIn](https://www.linkedin.com/in/mykyta-khmel-a2a84a2a4)
-
-Dragon by [GitDragon](https://github.com/Tetherium/GitDragon), bonsai by [git-bonsai](https://github.com/egorthinks/git-bonsai), city by [3d-contrib](https://github.com/yoshi389111/github-profile-3d-contrib).
+Full-Stack & AI Engineer in Hamburg. [LinkedIn](https://www.linkedin.com/in/mykyta-k-a2a84a2a4)
