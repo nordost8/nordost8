@@ -6,5 +6,3 @@
 </tr><tr>
 <td colspan="2"><a href="https://github.com/Tetherium/GitDragon"><img src="https://git-dragon.vercel.app/api/dragon?username=nordost8" width="100%" alt="A dragon that lives on my commits"></a></td>
 </tr></table>
-
-Full-Stack & AI Engineer in Hamburg. [LinkedIn](https://www.linkedin.com/in/mykyta-k-a2a84a2a4)
