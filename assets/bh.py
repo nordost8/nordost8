@@ -41,8 +41,8 @@ def samp(r,a): return map_coordinates(tex,[(r-RIN)/(ROUT-RIN)*(NR-1),np.mod(a/(2
 # backdrop: phrase and stars
 P=360*SS//2
 def back():
-    im=Image.new('L',(w+2*P,h+2*P)); d=ImageDraw.Draw(im); F=ImageFont.truetype(FONT,int(92*SS)); x=P+46*SS
-    d.text((x,P+h//2-4*SS),"No problem",font=F,fill=255,anchor='ls'); d.text((x,P+h//2+88*SS),"escapes.",font=F,fill=255,anchor='ls')
+    im=Image.new('L',(w+2*P,h+2*P)); d=ImageDraw.Draw(im); F=ImageFont.truetype(FONT,int(76*SS)); x=P+46*SS
+    d.text((x,P+h//2-4*SS),"Build what",font=F,fill=255,anchor='ls'); d.text((x,P+h//2+74*SS),"doesn’t exist yet.",font=F,fill=255,anchor='ls')
     t=np.asarray(im,np.float32)/255; st=np.zeros(t.shape+(3,),np.float32)
     n=1500; ys=rng.integers(3,t.shape[0]-3,n); xs=rng.integers(3,t.shape[1]-3,n); mag=np.minimum(rng.pareto(1.5,n)*.22+.12,3.2); tc=rng.uniform(0,1,n)[:,None]
     st[ys,xs]=mag[:,None]*((1-tc)*np.array([1,.82,.62])+tc*np.array([.7,.84,1])); st=np.stack([gaussian_filter(st[...,i],.95)*6.5 for i in range(3)],-1)
