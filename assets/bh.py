@@ -1,8 +1,8 @@
 import numpy as np, sys
 from scipy.ndimage import map_coordinates, gaussian_filter
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 W,H,SS=900,360,2; PX=7.6*SS; INC=np.radians(80); ROLL=np.radians(-14); D=52.; RIN,ROUT=5.2,17.
-FONT=sys.argv[1]; w,h=W*SS,H*SS
+w,h=W*SS,H*SS
 # photon orbits around a Schwarzschild black hole: u'' = 3u^2 - u, for each impact parameter b
 bs=np.concatenate([np.arange(.02,12,.008),np.geomspace(12,300,500)])
 dp=.006; N=int(3.4*np.pi/dp); u=np.zeros(len(bs)); v=1/bs; U=np.zeros((len(bs),N),np.float32); cap=np.zeros(len(bs),bool); esc=np.full(len(bs),np.nan)
@@ -38,11 +38,25 @@ def noise(nr,na,sr,sa):
     n=gaussian_filter(rng.standard_normal((nr,na)),(sr,sa),mode=('nearest','wrap')); return (n/n.std()).astype(np.float32)
 NR,NA=256,2048; tex=noise(NR,NA,2.2,46)*.65+noise(NR,NA,1.1,16)*.5+noise(NR,NA,5,90)*.5
 def samp(r,a): return map_coordinates(tex,[(r-RIN)/(ROUT-RIN)*(NR-1),np.mod(a/(2*np.pi),1)*NA],order=1,mode='grid-wrap')
-# backdrop: phrase and stars
+# backdrop: phrase in hand-drawn 8-bit letters, and stars
+WORDS,PIXEL=('PER ASPERA','AD ASTRA'),5
+GLYPHS={k:v.split() for k,v in {
+'S':'.####.. ##..##. ##..... .#####. .....## ##...## .#####.','H':'##...## ##...## ##...## ####### ##...## ##...## ##...##',
+'I':'.###### ...##.. ...##.. ...##.. ...##.. ...##.. .######','P':'######. ##...## ##...## ##...## ######. ##..... ##.....',
+'T':'######. ..##... ..##... ..##... ..##... ..##... ..##...','O':'.#####. ##...## ##...## ##...## ##...## ##...## .#####.',
+'M':'##...## ###.### ####### ####### ##.#.## ##...## ##...##','A':'..###.. .##.##. ##...## ##...## ####### ##...## ##...##',
+'E':'####### ##..... ##..... ######. ##..... ##..... #######','D':'#####.. ##..##. ##...## ##...## ##...## ##..##. #####..',
+'R':'######. ##...## ##...## ##..### #####.. ##.###. ##..###'}.items()}
 P=360*SS//2
 def back():
-    im=Image.new('L',(w+2*P,h+2*P)); d=ImageDraw.Draw(im); F=ImageFont.truetype(FONT,int(76*SS)); x=P+46*SS
-    d.text((x,P+h//2-4*SS),"Build what",font=F,fill=255,anchor='ls'); d.text((x,P+h//2+74*SS),"doesn’t exist yet.",font=F,fill=255,anchor='ls')
+    im=Image.new('L',(w+2*P,h+2*P)); d=ImageDraw.Draw(im); q=PIXEL*SS
+    for n,line in enumerate(WORDS):
+        x=P+46*SS; y=P+h//2-9*q+n*11*q
+        for ch in line:
+            for r,row in enumerate(GLYPHS.get(ch,())):
+                for c,on in enumerate(row):
+                    if on=='#': d.rectangle((x+c*q,y+r*q,x+(c+1)*q-1,y+(r+1)*q-1),fill=255)
+            x+=(5 if ch==' ' else 7 if ch=='T' else 8)*q
     t=np.asarray(im,np.float32)/255; st=np.zeros(t.shape+(3,),np.float32)
     n=1500; ys=rng.integers(3,t.shape[0]-3,n); xs=rng.integers(3,t.shape[1]-3,n); mag=np.minimum(rng.pareto(1.5,n)*.22+.12,3.2); tc=rng.uniform(0,1,n)[:,None]
     st[ys,xs]=mag[:,None]*((1-tc)*np.array([1,.82,.62])+tc*np.array([.7,.84,1])); st=np.stack([gaussian_filter(st[...,i],.95)*6.5 for i in range(3)],-1)
@@ -72,12 +86,12 @@ def frame(t):
     bg=np.array([5,7,12])/255; im=bg+(1-bg)*im
     return (im*255+.5).astype(np.uint8)
 if __name__=='__main__':
-    mode=sys.argv[2]
+    mode=sys.argv[1]
     if mode=='test':
         Image.fromarray(np.vstack([frame(t) for t in (0,.2,.36,.5)])).save('test.png')
     else:
         from multiprocessing import Pool
-        n=int(sys.argv[3])
+        n=int(sys.argv[2])
         def go(i): Image.fromarray(frame(i/n)).save(f'fr/{i:04d}.png')
         import os; os.makedirs('fr',exist_ok=True)
         with Pool(3) as p: p.map(go,range(n))

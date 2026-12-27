@@ -1,4 +1,4 @@
-<img src="assets/build.webp" width="100%" alt="Build what doesn’t exist yet. A black hole drifts across the words and bends the letters.">
+<img src="assets/per-aspera.webp" width="100%" alt="Per aspera ad astra. A black hole drifts across the words and bends the letters.">
 
 <table><tr>
 <td width="64%"><img src="profile-3d-contrib/profile-night-view.svg" width="100%" alt="My GitHub contributions as a city at night"></td>
