@@ -38,11 +38,11 @@ def noise(nr,na,sr,sa):
     n=gaussian_filter(rng.standard_normal((nr,na)),(sr,sa),mode=('nearest','wrap')); return (n/n.std()).astype(np.float32)
 NR,NA=256,2048; tex=noise(NR,NA,2.2,46)*.65+noise(NR,NA,1.1,16)*.5+noise(NR,NA,5,90)*.5
 def samp(r,a): return map_coordinates(tex,[(r-RIN)/(ROUT-RIN)*(NR-1),np.mod(a/(2*np.pi),1)*NA],order=1,mode='grid-wrap')
-# backdrop: name and stars
+# backdrop: phrase and stars
 P=360*SS//2
 def back():
     im=Image.new('L',(w+2*P,h+2*P)); d=ImageDraw.Draw(im); F=ImageFont.truetype(FONT,int(92*SS)); x=P+46*SS
-    d.text((x,P+h//2-4*SS),"Mykyta",font=F,fill=255,anchor='ls'); d.text((x,P+h//2+88*SS),"Khmel",font=F,fill=255,anchor='ls')
+    d.text((x,P+h//2-4*SS),"No problem",font=F,fill=255,anchor='ls'); d.text((x,P+h//2+88*SS),"escapes.",font=F,fill=255,anchor='ls')
     t=np.asarray(im,np.float32)/255; st=np.zeros(t.shape+(3,),np.float32)
     n=1500; ys=rng.integers(3,t.shape[0]-3,n); xs=rng.integers(3,t.shape[1]-3,n); mag=np.minimum(rng.pareto(1.5,n)*.22+.12,3.2); tc=rng.uniform(0,1,n)[:,None]
     st[ys,xs]=mag[:,None]*((1-tc)*np.array([1,.82,.62])+tc*np.array([.7,.84,1])); st=np.stack([gaussian_filter(st[...,i],.95)*6.5 for i in range(3)],-1)
@@ -80,4 +80,4 @@ if __name__=='__main__':
         n=int(sys.argv[3])
         def go(i): Image.fromarray(frame(i/n)).save(f'fr/{i:04d}.png')
         import os; os.makedirs('fr',exist_ok=True)
-        with Pool(4) as p: p.map(go,range(n))
+        with Pool(3) as p: p.map(go,range(n))
